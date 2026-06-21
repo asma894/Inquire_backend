@@ -1,0 +1,33 @@
+# Blueprint Render — AdminView Laravel
+# https://render.com/docs/blueprint-spec
+# Connecter le repo GitHub, puis "New" → "Blueprint" ou créer le Web Service manuellement avec ces commandes.
+
+services:
+  - type: web
+    name: adminview
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: CACHE_STORE
+        value: file
+      - key: SESSION_DRIVER
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      # À définir dans le dashboard Render (secrets) :
+      # APP_KEY, APP_URL, DB_CONNECTION=pgsql, DB_URL (Neon)
+      # MAIL_*, STRIPE_*, GOOGLE_*, FIREBASE_*, etc.
